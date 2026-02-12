@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome to Layali</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div
+        class="max-w-2xl w-full bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-300 hover:shadow-md">
+        <!-- Header with gradient background -->
+        <div class="bg-gradient-to-r from-blue-500 to-blue-600 p-8 text-center">
+            <img src="{{LOGO_URL}}" alt="Layali Logo" loading="eager" class="h-16 mx-auto" />
+        </div>
+
+        <!-- Main content -->
+        <div class="p-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 text-center mb-6">Welcome to Layali, {{name}}!</h1>
+
+            <div>
+                <p class="text-gray-600 mb-4">Dear {{name}},</p>
+                <p class="text-gray-600 mb-4">
+                    Welcome to Layali! We're thrilled to have you join our platform. Your account has been successfully
+                    created.</p>
+            </div>
+
+            <!-- Closing message -->
+            <div class="mt-8">
+                <p class="text-gray-600 mb-4">Need help getting started? Our support team is available 24/7 to assist
+                    you with any
+                    questions or concerns.</p>
+                <p class="text-gray-600">Best regards,<br /><strong>The Layali Team</strong></p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="bg-gray-50 px-8 py-6 text-center border-t border-gray-100">
+            <p class="text-sm text-gray-600">
+                This email was sent to {{email}}. If you didn't create an account with Layali, please
+                <a href="mailto:{{SUPPORT_EMAIL}}" class="text-blue-600 font-medium hover:underline">contact us</a>.
+            </p>
+            <p class="text-xs text-gray-400 mt-3">© {{COPY_YEAR}} Layali. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+
+</html>

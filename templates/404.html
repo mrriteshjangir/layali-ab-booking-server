@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 - Page Not Found | Layali</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div
+        class="max-w-lg w-full bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-300 hover:shadow-md animate-fade-in">
+        <!-- Header with gradient background -->
+        <div class="bg-gradient-to-r from-blue-500 to-blue-600 p-6 text-center">
+            <img alt="Layali" src="{{LOGO_URL}}" loading="eager" class="h-16 mx-auto" />
+        </div>
+
+        <!-- Main content -->
+        <div class="p-6 sm:p-8 text-center">
+            <span
+                class="inline-block bg-red-50 text-red-600 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider mb-4">Error
+                404</span>
+            <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Page Not Found</h1>
+            <p class="text-sm text-gray-600 mb-6">The page you're looking for doesn't exist or has been moved.</p>
+
+            <!-- Error Box -->
+            <div class="bg-gray-50 rounded-lg p-8 mb-6 border border-gray-200">
+                <div class="text-6xl font-black text-red-500 mb-2">404</div>
+                <div class="text-xl font-semibold text-gray-900 mb-3">Oops! Page not found</div>
+                <div class="text-sm text-gray-600">
+                    The page you requested could not be found. It might have been moved, deleted, or you entered the
+                    wrong URL.
+                </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="mb-6">
+                <a href="{{FRONTEND_URL}}"
+                    class="inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-semibold rounded-lg transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 text-sm">Go
+                    Home</a>
+                <button onclick="history.back()"
+                    class="inline-flex items-center justify-center px-6 py-3 bg-transparent text-gray-600 border border-gray-300 font-semibold rounded-lg transition-all duration-200 hover:bg-gray-50 hover:text-gray-700 ml-3 text-sm">Go
+                    Back</button>
+            </div>
+
+            <!-- Help text -->
+            <div class="text-center text-sm text-gray-600">
+                <p class="mb-2">Need help? Contact our support team.</p>
+                <p>
+                    <a href="mailto:{{SUPPORT_EMAIL}}" class="text-blue-600 font-medium hover:underline">Contact
+                        support</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="bg-gray-50 px-6 py-4 text-center border-t border-gray-100">
+            <p class="text-xs text-gray-500 font-medium uppercase tracking-wider">
+                Securely powered by Layali
+            </p>
+            <p class="text-xs text-gray-400 mt-3">© {{COPY_YEAR}} Layali. All rights reserved.</p>
+        </div>
+    </div>
+
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</body>
+
+</html>

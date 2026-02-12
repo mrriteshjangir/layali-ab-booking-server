@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome to Layali</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div
+        class="max-w-md w-full bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-300 hover:shadow-md">
+        <!-- Header with gradient background -->
+        <div class="bg-gradient-to-r from-blue-500 to-blue-600 p-6 text-center">
+            <img alt="Layali" src="{{LOGO_URL}}" loading="eager" class="h-16 mx-auto" />
+        </div>
+
+        <!-- Main content -->
+        <div class="p-6 sm:p-8">
+            <div class="text-center mb-6">
+                <span
+                    class="inline-block bg-blue-50 text-blue-600 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Verify
+                    Your Identity</span>
+                <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mt-4 mb-2">Welcome back, {{name}}!</h1>
+                <p class="text-sm text-gray-600">Enter the following code to log into your Layali account</p>
+            </div>
+
+            <!-- OTP Box -->
+            <div class="bg-gray-50 rounded-lg p-6 mb-6 text-center border border-gray-200">
+                <p class="text-4xl sm:text-5xl font-bold text-gray-900 tracking-widest mb-3 ml-2">{{otp}}</p>
+                <p class="text-sm text-gray-600">OTP ID: {{otpId}}</p>
+            </div>
+
+            <!-- Help text -->
+            <div class="text-center text-sm text-gray-600">
+                <p class="mb-2">This code will expire in 15 minutes.</p>
+                <p>
+                    Not expecting this email? <br class="sm:hidden" />
+                    <a href="mailto:{{SUPPORT_EMAIL}}" class="text-blue-600 font-medium hover:underline">Contact
+                        support</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="bg-gray-50 px-6 py-4 text-center border-t border-gray-100">
+            <p class="text-xs text-gray-500 font-medium uppercase tracking-wider">
+                Securely powered by Layali
+            </p>
+            <p class="text-xs text-gray-400 mt-3">© {{COPY_YEAR}} Layali. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,5 @@
+node_modules
+.env
+firebase-adminsdk.json
+host.sh
+.DS_Store
