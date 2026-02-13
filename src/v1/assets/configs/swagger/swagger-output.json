@@ -30,6 +30,377 @@
     }
   ],
   "paths": {
+    "/amenities": {
+      "get": {
+        "summary": "Get all amenities",
+        "tags": [
+          "Amenity"
+        ],
+        "responses": {
+          "200": {
+            "description": "Amenities retrieved successfully"
+          }
+        }
+      }
+    },
+    "/listing": {
+      "post": {
+        "summary": "Create a new listing",
+        "tags": [
+          "Listing"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "title",
+                  "description",
+                  "pricePerNight",
+                  "bedrooms",
+                  "beds",
+                  "bathrooms",
+                  "maxGuests",
+                  "listingType",
+                  "propertyType",
+                  "petsAllowed",
+                  "smokingAllowed",
+                  "location",
+                  "imageUrls"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "pricePerNight": {
+                    "type": "number"
+                  },
+                  "cleaningFee": {
+                    "type": "number"
+                  },
+                  "bedrooms": {
+                    "type": "integer"
+                  },
+                  "beds": {
+                    "type": "integer"
+                  },
+                  "bathrooms": {
+                    "type": "number"
+                  },
+                  "maxGuests": {
+                    "type": "integer"
+                  },
+                  "listingType": {
+                    "type": "string"
+                  },
+                  "propertyType": {
+                    "type": "string"
+                  },
+                  "petsAllowed": {
+                    "type": "boolean"
+                  },
+                  "smokingAllowed": {
+                    "type": "boolean"
+                  },
+                  "location": {
+                    "type": "object",
+                    "properties": {
+                      "city": {
+                        "type": "string"
+                      },
+                      "country": {
+                        "type": "string"
+                      },
+                      "address": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "imageUrls": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Listing created successfully"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/listing/{id}": {
+      "get": {
+        "summary": "Get listing details",
+        "tags": [
+          "Listing"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Listing ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Listing details retrieved"
+          },
+          "404": {
+            "description": "Listing not found"
+          }
+        }
+      }
+    },
+    "/listing/{id}/amenities": {
+      "put": {
+        "summary": "Update listing amenities",
+        "tags": [
+          "Listing"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Listing ID"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "amenityIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "required": [
+                  "amenityIds"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Amenities updated successfully"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Listing not found"
+          }
+        }
+      }
+    },
+    "/listing/{id}/availability": {
+      "get": {
+        "summary": "Get listing availability",
+        "tags": [
+          "Listing"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Listing ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Availability retrieved"
+          },
+          "404": {
+            "description": "Listing not found"
+          }
+        }
+      }
+    },
+    "/listing/{id}/sync-calendar": {
+      "post": {
+        "summary": "Sync listing calendar with iCal",
+        "tags": [
+          "Listing"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Listing ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Calendar synced successfully"
+          },
+          "404": {
+            "description": "Listing not found"
+          }
+        }
+      }
+    },
+    "/search": {
+      "get": {
+        "summary": "Search for listings",
+        "tags": [
+          "Search"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "latitude",
+            "schema": {
+              "type": "number"
+            },
+            "description": "User's latitude"
+          },
+          {
+            "in": "query",
+            "name": "longitude",
+            "schema": {
+              "type": "number"
+            },
+            "description": "User's longitude"
+          },
+          {
+            "in": "query",
+            "name": "radiusKm",
+            "schema": {
+              "type": "number",
+              "default": 10
+            },
+            "description": "Search radius in km"
+          },
+          {
+            "in": "query",
+            "name": "city",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter by city name"
+          },
+          {
+            "in": "query",
+            "name": "minGuests",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "maxGuests",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "minPrice",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "maxPrice",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "petsAllowed",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "smokingAllowed",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of listings"
+          },
+          "400": {
+            "description": "Invalid input"
+          }
+        }
+      }
+    },
     "/upload/presigned-url": {
       "get": {
         "summary": "Generate a presigned URL for S3 upload",

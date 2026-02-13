@@ -1,6 +1,7 @@
 import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, OneToMany } from "typeorm";
 import { OTP } from "./OTP";
 import { UserFcmToken } from "./UserFcmToken";
+import { Listing } from "./Listing";
 
 @Entity("users")
 export class User {
@@ -73,6 +74,9 @@ export class User {
 
     @OneToMany(() => UserFcmToken, (token) => token.user)
     fcmTokens: UserFcmToken[];
+
+    @OneToMany(() => Listing, (listing) => listing.host)
+    listings: Listing[];
 
     // Virtual field for _id
     get _id(): string {

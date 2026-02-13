@@ -20,3 +20,19 @@ export type SortOption = string | { [key: string]: SortOrder } | [string, SortOr
 
 // Filter/where clause for DB queries
 export type FilterQuery<T> = Partial<T> | { [key: string]: any };
+
+export enum ListingType {
+    ENTIRE_PLACE = "Entire place",
+    PRIVATE_ROOM = "Private room",
+    SHARED_ROOM = "Shared room"
+}
+
+export enum PropertyType {
+    APARTMENT = "Apartment",
+    HOUSE = "House",
+    VILLA = "Villa",
+    CABIN = "Cabin",
+    TINY_HOME = "Tiny Home",
+    LOFT = "Loft",
+    OTHER = "Other"
+}

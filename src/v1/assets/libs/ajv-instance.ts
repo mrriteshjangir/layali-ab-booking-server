@@ -5,6 +5,7 @@ import Ajv, { Options, KeywordDefinition } from "ajv";
 const options: Options = {
     allErrors: true,
     allowUnionTypes: true,
+    coerceTypes: "array",
 };
 
 // define AJV instance

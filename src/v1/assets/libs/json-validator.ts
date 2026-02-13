@@ -81,10 +81,11 @@ export const isReqValidInside = (ajvValidate: ValidateFunction<unknown>, body: a
  * Middleware to validate incoming request
  * @param ajvValidate - Ajv validator function
  **/
-export const isReqValid = (ajvValidate: ValidateFunction<unknown>) => {
+export const isReqValid = (ajvValidate: ValidateFunction<unknown>, source: "body" | "query" = "body") => {
     return (req: IRequest, res: Response, next: NextFunction) => {
         try {
-            const validationResult = isReqValidInside(ajvValidate, req.body, req.query);
+            const dataToValidate = source === "query" ? req.query : req.body;
+            const validationResult = isReqValidInside(ajvValidate, dataToValidate, req.query);
             if (!validationResult.isValid) throw new ErrorHandler(400, "ERR_INVALID_INPUT", validationResult.errors);
 
             // If validation is successful, move to next middleware

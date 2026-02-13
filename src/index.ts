@@ -15,6 +15,9 @@ import bodyParser from "body-parser";
 // 3. Internal imports (routes, configs, utils)
 import users from "@src/v1/routes/user";
 import uploads from "@src/v1/routes/upload";
+import listings from "@src/v1/routes/listing";
+import search from "@src/v1/routes/search";
+import amenities from "@src/v1/routes/amenity";
 import swaggerUi from "swagger-ui-express";
 import { swaggerSpec } from "@src/v1/assets/configs/swagger";
 
@@ -58,7 +61,7 @@ app.use((err, req, res, next) => {
 });
 
 // 7. Routes (grouped logically)
-app.use("/api/v1/", [users, uploads]);
+app.use("/api/v1/", [users, uploads, listings, search, amenities]);
 
 // Health check route
 app.get("/api/v1/health", (req, res) => {
