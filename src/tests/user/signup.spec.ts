@@ -1,22 +1,29 @@
 import request from "supertest";
 import { DataSource } from "typeorm";
-import { OTP } from "@src/v1/entities/OTP";
-import { User } from "@src/v1/entities/User";
-import { UserFcmToken } from "@src/v1/entities/UserFcmToken";
+import { OTP } from "@src/v1/entities/otp";
+import { User } from "@src/v1/entities/user";
+import { UserFcmToken } from "@src/v1/entities/userFcmToken";
+import { Listing } from "@src/v1/entities/listing";
+import { Location } from "@src/v1/entities/location";
+import { Image } from "@src/v1/entities/image";
+import { Availability } from "@src/v1/entities/availability";
+import { CalendarSync } from "@src/v1/entities/calendarSync";
+import { Amenity } from "@src/v1/entities/amenity";
 
 // Create a test DataSource
 const TestDataSource = new DataSource({
     type: "sqlite",
     database: ":memory:",
     dropSchema: true,
-    entities: [User, OTP, UserFcmToken],
+    entities: [User, OTP, UserFcmToken, Listing, Location, Image, Availability, CalendarSync, Amenity],
     synchronize: true,
     logging: false
 });
 
 // Mock the DB config BEFORE importing app
-jest.mock("@src/v1/assets/configs/db", () => ({
+jest.mock("@src/v1/config/db", () => ({
     AppDataSource: TestDataSource,
+    db: TestDataSource,
     connectToDB: jest.fn().mockImplementation(async () => {
         if (!TestDataSource.isInitialized) {
             await TestDataSource.initialize();
@@ -25,7 +32,7 @@ jest.mock("@src/v1/assets/configs/db", () => ({
 }));
 
 // Mock email handler to prevent sending real emails
-jest.mock("@src/v1/assets/email-handler", () => ({
+jest.mock("@src/v1/helpers/email", () => ({
   makeEmail: jest.fn().mockResolvedValue({ success: true, message: "Email sent successfully" }),
 }));
 
@@ -59,13 +66,11 @@ describe("User Signup Integration Tests", () => {
     email: "john@example.com",
     password: "Password123!",
     role: "USER",
-    address: {
-        firstName: "John",
-        street: "Main St",
-        houseNumber: "123",
-        addressAddition: "Apt 4B",
-        zip: "10001",
-    }
+    addressName: "John",
+    addressStreet: "Main St",
+    addressHouseNo: "123",
+    addressExt: "Apt 4B",
+    addressZip: "10001",
   };
   
   it("should successfully signup a new user", async () => {
@@ -73,8 +78,8 @@ describe("User Signup Integration Tests", () => {
       .post("/api/v1/user/signup")
       .send(validUser);
 
-    if (res.status !== 200) {
-        console.log("Signup failed:", res.body);
+    if (!res.body.success) {
+        // Log failure details if needed
     }
 
     expect(res.status).toBe(200);
@@ -88,9 +93,9 @@ describe("User Signup Integration Tests", () => {
     expect(user?.name).toBe(validUser.name);
     
     // Check address fields (flattened from req.body.address)
-    expect(user?.addressStreet).toBe(validUser.address.street);
-    expect(user?.addressFirstName).toBe(validUser.address.firstName);
-    expect(user?.addressZip).toBe(validUser.address.zip); 
+    expect(user?.addressStreet).toBe(validUser.addressStreet);
+    expect(user?.addressName).toBe(validUser.addressName);
+    expect(user?.addressZip).toBe(validUser.addressZip); 
   });
 
   it("should fail when signing up with an existing email", async () => {

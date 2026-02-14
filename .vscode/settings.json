@@ -1,0 +1,23 @@
+{
+  "editor.tabSize": 4,
+  "editor.insertSpaces": false,
+
+  "javascript.updateImportsOnFileMove.enabled": "always",
+
+  "prettier.singleQuote": false,
+  "prettier.printWidth": 200,
+  "prettier.tabWidth": 4,
+  "prettier.useTabs": true,
+
+  "[html][css][scss][javascript][typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "[json][jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": false
+  },
+  "[markdown]": {
+    "editor.formatOnSave": true
+  }
+}

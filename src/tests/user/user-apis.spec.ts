@@ -1,34 +1,40 @@
 import request from "supertest";
 import { DataSource } from "typeorm";
-import { OTP } from "@src/v1/entities/OTP";
-import { User } from "@src/v1/entities/User";
-import { UserFcmToken } from "@src/v1/entities/UserFcmToken";
+import { OTP } from "@src/v1/entities/otp";
+import { User } from "@src/v1/entities/user";
+import { UserFcmToken } from "@src/v1/entities/userFcmToken";
+import { Listing } from "@src/v1/entities/listing";
+import { Location } from "@src/v1/entities/location";
+import { Image } from "@src/v1/entities/image";
+import { Availability } from "@src/v1/entities/availability";
+import { CalendarSync } from "@src/v1/entities/calendarSync";
+import { Amenity } from "@src/v1/entities/amenity";
 import bcrypt from "bcryptjs";
 
 const TestDataSource = new DataSource({
   type: "sqlite",
   database: ":memory:",
   dropSchema: true,
-  entities: [User, OTP, UserFcmToken],
+  entities: [User, OTP, UserFcmToken, Listing, Location, Image, Availability, CalendarSync, Amenity],
   synchronize: true,
   logging: false,
 });
 
-jest.mock("@src/v1/assets/configs/db", () => ({
+jest.mock("@src/v1/config/db", () => ({
   AppDataSource: TestDataSource,
+  db: TestDataSource,
   connectToDB: jest.fn().mockImplementation(async () => {
     if (!TestDataSource.isInitialized) await TestDataSource.initialize();
   }),
 }));
 
-jest.mock("@src/v1/assets/email-handler", () => ({
+jest.mock("@src/v1/helpers/email", () => ({
   makeEmail: jest.fn().mockResolvedValue({ success: true, message: "Email sent successfully" }),
 }));
 
 import { app } from "../../index";
 import jwt from "jsonwebtoken";
-import { JWT_SECRET } from "@src/v1/assets/constants";
-import { create } from "@src/v1/db-operations";
+import { JWT_SECRET } from "@src/v1/constants";
 
 describe("User API Integration Tests", () => {
   let authToken: string;
@@ -39,13 +45,11 @@ describe("User API Integration Tests", () => {
     email: "jane@example.com",
     password: "Password123!",
     role: "USER",
-    address: {
-      firstName: "Jane",
-      street: "Test St",
-      houseNumber: "1",
-      addressAddition: "Apt 1",
-      zip: "12345",
-    },
+    addressName: "Jane",
+    addressStreet: "Test St",
+    addressHouseNo: "1",
+    addressExt: "Apt 1",
+    addressZip: "12345",
   };
 
   beforeAll(async () => {
@@ -64,6 +68,9 @@ describe("User API Integration Tests", () => {
     }
 
     const res = await request(app).post("/api/v1/user/signup").send(validUser);
+    if (res.status !== 200) {
+      console.error("Signup failed in beforeEach:", JSON.stringify(res.body, null, 2));
+    }
     expect(res.status).toBe(200);
 
     const userRepo = TestDataSource.getRepository(User);
@@ -223,31 +230,25 @@ describe("User API Integration Tests", () => {
         const newEmail = "updated-email@example.com";
         const currentEmailOtpCode = "123456";
         const newEmailOtpCode = "654321";
+        const otpRepo = TestDataSource.getRepository(OTP);
 
-        await create(
-          OTP,
-          {
+        await otpRepo.save(otpRepo.create({
             userId,
             email: validUser.email.toLowerCase(),
             otp: await bcrypt.hash(currentEmailOtpCode, 10),
             type: "EMAIL_VERIFICATION_CURRENT",
             expiryAt: new Date(Date.now() + 10 * 60 * 1000),
             isVerified: false,
-          },
-          false
-        );
-        await create(
-          OTP,
-          {
+        }));
+
+        await otpRepo.save(otpRepo.create({
             userId,
             email: newEmail,
             otp: await bcrypt.hash(newEmailOtpCode, 10),
             type: "EMAIL_VERIFICATION_NEW",
             expiryAt: new Date(Date.now() + 10 * 60 * 1000),
             isVerified: false,
-          },
-          false
-        );
+        }));
 
         const res = await request(app)
           .post("/api/v1/user/email/update")

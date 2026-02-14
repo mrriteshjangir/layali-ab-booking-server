@@ -4,8 +4,8 @@
     "description": "A project for a hotel booking company",
     "main": "index.ts",
     "scripts": {
-        "build": "npm run swagger:gen && NODE_ENV=production webpack --mode production",
-        "build:dev": "npm run swagger:gen && NODE_ENV=development webpack --mode development",
+        "build": "NODE_ENV=production webpack --mode production",
+        "build:dev": "NODE_ENV=development webpack --mode development",
         "deploy": "sh host.sh",
         "dev": "NODE_ENV=development webpack --watch --mode development",
         "start": "node dist/index.js",
@@ -15,11 +15,13 @@
         "dev:full": "concurrently \"npm run dev\" \"npm run dev:nodemon\"",
         "test": "jest",
         "type-check": "tsc --noEmit",
-        "clean": "rm -rf dist",
-        "swagger:gen": "ts-node scripts/swagger-gen.ts",
-        "migration:run": "ts-node ./node_modules/typeorm/cli.js migration:run -d src/v1/assets/configs/db/data-source.ts",
-        "migration:revert": "ts-node ./node_modules/typeorm/cli.js migration:revert -d src/v1/assets/configs/db/data-source.ts",
-        "migration:create": "typeorm migration:create"
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "migration:run": "ts-node ./node_modules/typeorm/cli.js migration:run -d src/v1/config/db/data-source.ts",
+        "migration:revert": "ts-node ./node_modules/typeorm/cli.js migration:revert -d src/v1/config/db/data-source.ts",
+        "migration:create": "typeorm migration:create",
+        "seed:amenities": "ts-node -P tsconfig.scripts.json src/scripts/seed-amenities.ts",
+        "seed:search": "ts-node -P tsconfig.scripts.json src/scripts/seed-search.ts"
     },
     "repository": {
         "type": "git",
@@ -55,8 +57,6 @@
         "node-ical": "^0.25.1",
         "reflect-metadata": "^0.2.2",
         "resend": "^6.9.1",
-        "swagger-jsdoc": "^6.2.8",
-        "swagger-ui-express": "^5.0.1",
         "typeorm": "^0.3.28"
     },
     "devDependencies": {
@@ -64,13 +64,12 @@
         "@types/jest": "^30.0.0",
         "@types/node": "^25.2.0",
         "@types/supertest": "^6.0.3",
-        "@types/swagger-jsdoc": "^6.0.4",
-        "@types/swagger-ui-express": "^4.1.8",
         "concurrently": "^9.2.1",
         "copy-webpack-plugin": "^13.0.1",
         "fork-ts-checker-webpack-plugin": "^9.1.0",
         "jest": "^30.2.0",
         "nodemon": "^3.1.11",
+        "prettier": "^3.8.1",
         "sqlite3": "^5.1.7",
         "supertest": "^7.2.2",
         "terser-webpack-plugin": "^5.3.16",

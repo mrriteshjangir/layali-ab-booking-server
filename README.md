@@ -17,7 +17,8 @@ This is the Node.js backend for the Layali platform, built with Express.js and T
    ```
 
 2. Set up environment variables:
-   Copy `.env.example` to `.env` and fill in the required values.
+   - Copy `.env.example` to `.env` and fill in the required values.
+   - See the detailed requirements and commands in [docs/env-and-ops.md](file:///Users/ritesh/Workspace/ab-booking/node/docs/env-and-ops.md).
 
 3. Run the development server:
    ```bash
@@ -27,6 +28,8 @@ This is the Node.js backend for the Layali platform, built with Express.js and T
 ## Documentation
 
 - [Migrations](src/v1/migrations/README.md) – How to run and create database migrations
+- Environment & Ops: [docs/env-and-ops.md](file:///Users/ritesh/Workspace/ab-booking/node/docs/env-and-ops.md)
+- API Map: [docs/api-map.md](file:///Users/ritesh/Workspace/ab-booking/node/docs/api-map.md)
 
 ## Tech Stack
 
@@ -34,3 +37,30 @@ This is the Node.js backend for the Layali platform, built with Express.js and T
 - **Language**: TypeScript
 - **Framework**: Express.js
 - **Database**: MySQL (TypeORM)
+
+## First Run Checklist
+
+- Ensure Node >= 22.0.0
+- Copy env.example to .env and fill required values
+- Verify env via tests:
+  ```bash
+  npm test
+  ```
+- Start MySQL and update credentials in .env
+- Run migrations:
+  ```bash
+  npm run migration:run
+  ```
+- Optional: seed data in scripts/ (if provided)
+- Seed amenities:
+  ```bash
+  npm run seed:amenities
+  ```
+- Seed sample search data:
+  ```bash
+  npm run seed:search
+  ```
+- Start dev server:
+  ```bash
+  npm run dev
+  ```

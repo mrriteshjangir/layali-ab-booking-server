@@ -1,4 +1,4 @@
-import { envValidate } from "@src/v1/assets/configs/env-validate";
+import { envValidate } from "@src/v1/config/envValidate";
 
 describe("Environment Validation", () => {
   const originalEnv = process.env;
@@ -18,7 +18,7 @@ describe("Environment Validation", () => {
     process.env.EMAIL_NAME = "Layali";
     process.env.EMAIL_ADDRESS = "test@example.com";
     process.env.RESEND_API_KEY = "test_key";
-    process.env.GOOGLE_MAPS_API_KEY = "test";
+    process.env.GEOCODING_API_KEY = "test";
     process.env.AWS_REGION = "us-east-1";
     process.env.AWS_BUCKET_NAME = "bucket";
     process.env.LOGO_URL = "https://example.com/logo.png";
