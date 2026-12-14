@@ -1,3 +1,4 @@
+import { ErrorHandler } from "@src/v1/libs/errorHandler";
 // 1. Environment setup (FIRST) — load .env from project root (same for server and CLI)
 import path from "path";
 import * as dotenv from "dotenv";
@@ -94,6 +95,7 @@ app.get("/api/v1/docs", (req, res) => {
 app.get("/api/v1/health", (req, res) => {
 	res.status(200).json({
 		success: true,
+		message: "Server is running",
 		data: {
 			host: HOST,
 			port: PORT,
@@ -145,11 +147,12 @@ app.use((req, res) => {
 
 // 500 route
 app.use((err, req, res, next) => {
-	logger.error("Error at 500 => ", err);
-	res.status(500).json({
-		success: false,
-		code: "ERR_INTERNAL_SERVER",
-	});
+	if (res.headersSent) return next(err);
+	if (err instanceof ErrorHandler && err.statusCode >= 400 && err.statusCode < 500) {
+		return res.status(err.statusCode).json({ success: false, code: err.message });
+	}
+	logger.error("Unhandled request failure");
+	return res.status(500).json({ success: false, code: "ERR_INTERNAL_SERVER" });
 });
 
 // 12. Helper functions (BEFORE using them)

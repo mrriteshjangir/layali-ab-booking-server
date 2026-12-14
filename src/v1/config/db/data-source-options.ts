@@ -11,8 +11,8 @@ export function getDataSourceOptions(migrations: string[] = []): DataSourceOptio
         username: process.env.MYSQL_USER,
         password: process.env.MYSQL_PASSWORD,
         database: process.env.MYSQL_DB_NAME,
-        synchronize: true, // Auto-create tables (dev only)
-        logging: true,
+        synchronize: process.env.NODE_ENV === "development" && process.env.DB_SYNC === "true", // Explicit local opt-in only
+        logging: process.env.NODE_ENV === "development",
         entities: [User, OTP, UserFcmToken, Listing, Location, Image, Availability, CalendarSync, Amenity],
         migrations: migrations,
         subscribers: [],

@@ -1,11 +1,11 @@
 import "dotenv/config";
 import "reflect-metadata";
 import { db } from "@src/v1/config/db";
-import { User } from "@src/v1/entities/user";
-import { Listing } from "@src/v1/entities/listing";
-import { Location } from "@src/v1/entities/location";
+import { User } from "@src/v1/entities/User";
+import { Listing } from "@src/v1/entities/Listing";
+import { Location } from "@src/v1/entities/Location";
 import { ListingType, PropertyType } from "@src/v1/types";
-import { Availability } from "@src/v1/entities/availability";
+import { Availability } from "@src/v1/entities/Availability";
 
 /**
  * Seeds the database with a sample host user, location, and listing.

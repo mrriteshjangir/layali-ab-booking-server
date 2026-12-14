@@ -8,7 +8,7 @@ import * as path from "path";
 import * as admin from "firebase-admin";
 import { AppDataSource } from "@src/v1/config/db";
 import { logger } from "@src/v1/libs/loggerInstance";
-import { UserFcmToken } from "@src/v1/entities/userFcmToken";
+import { UserFcmToken } from "@src/v1/entities/UserFcmToken";
 import { FCMNotificationData, FCMTargetOptions } from "@src/v1/interfaces";
 
 // Initialize Firebase Admin SDK

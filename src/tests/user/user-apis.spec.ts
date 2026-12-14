@@ -1,14 +1,14 @@
 import request from "supertest";
 import { DataSource } from "typeorm";
-import { OTP } from "@src/v1/entities/otp";
-import { User } from "@src/v1/entities/user";
-import { UserFcmToken } from "@src/v1/entities/userFcmToken";
-import { Listing } from "@src/v1/entities/listing";
-import { Location } from "@src/v1/entities/location";
-import { Image } from "@src/v1/entities/image";
-import { Availability } from "@src/v1/entities/availability";
-import { CalendarSync } from "@src/v1/entities/calendarSync";
-import { Amenity } from "@src/v1/entities/amenity";
+import { OTP } from "@src/v1/entities/OTP";
+import { User } from "@src/v1/entities/User";
+import { UserFcmToken } from "@src/v1/entities/UserFcmToken";
+import { Listing } from "@src/v1/entities/Listing";
+import { Location } from "@src/v1/entities/Location";
+import { Image } from "@src/v1/entities/Image";
+import { Availability } from "@src/v1/entities/Availability";
+import { CalendarSync } from "@src/v1/entities/CalendarSync";
+import { Amenity } from "@src/v1/entities/Amenity";
 import bcrypt from "bcryptjs";
 
 const TestDataSource = new DataSource({
@@ -204,6 +204,10 @@ describe("User API Integration Tests", () => {
     });
 
     describe("Email Operations", () => {
+      it("rejects OTP requests without authentication", async () => {
+        const res = await request(app).post("/api/v1/user/email/send-otp").send({ type: "EMAIL_VERIFICATION_CURRENT" });
+        expect(res.status).toBe(401);
+      });
       it("should send otp to current email", async () => {
         const res = await request(app)
           .post("/api/v1/user/email/send-otp")

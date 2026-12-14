@@ -1,4 +1,4 @@
-import { User } from "@src/v1/entities/user";
+import { User } from "@src/v1/entities/User";
 import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, JoinColumn, Index } from "typeorm";
 
 /**

@@ -4,3 +4,4 @@ firebase-adminsdk.json
 host.sh
 .DS_Store
 plan.txt
+/dist/index.js

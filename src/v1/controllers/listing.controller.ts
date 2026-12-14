@@ -68,10 +68,10 @@ export const updateAmenities = async (req: IRequest, res: Response, next: NextFu
 			throw new ErrorHandler(404, "ERR_LISTING_NOT_FOUND", "Listing not found");
 		}
 
-		// Check ownership (optional for now, but good practice)
-		// if (listing.userId !== req.userData.userId) {
-		//     throw new ErrorHandler(403, "ERR_FORBIDDEN", "You are not the owner of this listing");
-		// }
+		// Enforce ownership before modifying a listing.
+		if (!req.userData?.userId || listing.userId !== req.userData.userId) {
+			throw new ErrorHandler(403, "ERR_FORBIDDEN", "You are not the owner of this listing");
+		}
 
 		// Find amenities
 		const amenities = [];
