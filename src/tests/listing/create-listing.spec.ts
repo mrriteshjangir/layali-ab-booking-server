@@ -173,4 +173,40 @@ describe("Listing API Integration Tests", () => {
         expect(res.status).toBe(400);
         // Expect validation error about missing locationCity, etc.
     });
+
+    it("rejects an unauthenticated amenities update", async () => {
+        const res = await request(app)
+            .put("/api/v1/listing/00000000-0000-4000-8000-000000000001/amenities")
+            .send({ amenityIds: [] });
+        expect(res.status).toBe(401);
+    });
+
+    it("rejects an amenities update by a different user", async () => {
+        const created = await request(app)
+            .post("/api/v1/listing")
+            .set("Authorization", `Bearer ${authToken}`)
+            .send({
+                title: "Test apartment",
+                description: "A test listing for authorization checks.",
+                pricePerNight: 100, cleaningFee: 0, bedrooms: 2, beds: 2,
+                bathrooms: 1, maxGuests: 4, listingType: ListingType.ENTIRE_PLACE,
+                propertyType: PropertyType.APARTMENT, petsAllowed: false, smokingAllowed: false,
+                locationCity: "New York", locationCountry: "USA",
+                locationAddress: "123 Main St", imageUrls: ["http://example.com/image1.jpg"]
+            });
+        expect(created.status).toBe(201);
+        const other = await TestDataSource.getRepository(User).save(
+            TestDataSource.getRepository(User).create({
+                name: "Other Host", email: "other@example.com", password: "hashedPassword",
+                role: "HOST", isActive: true, isEmailVerified: true
+            })
+        );
+        const otherToken = jwt.sign({ userId: other.id, email: other.email, role: other.role },
+            TEST_JWT_SECRET, { expiresIn: "1h" });
+        const res = await request(app)
+            .put(`/api/v1/listing/${created.body.data.id}/amenities`)
+            .set("Authorization", `Bearer ${otherToken}`)
+            .send({ amenityIds: [] });
+        expect(res.status).toBe(403);
+    });
 });
