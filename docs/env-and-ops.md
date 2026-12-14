@@ -1,11 +1,11 @@
 # Environment & Ops
 
 - Node
-  - Requires Node >= 22.0.0 (see [package.json](file:///Users/ritesh/Workspace/ab-booking/node/package.json#L32-L34)).
+  - Requires Node >= 22.0.0 (see [package.json](../package.json#L32-L34)).
 
 - Environment Variables
-  - See example file: [env.example](file:///Users/ritesh/Workspace/ab-booking/node/env.example).
-  - Validation rules: [envValidate](file:///Users/ritesh/Workspace/ab-booking/node/src/v1/config/envValidate/index.ts).
+  - See example file: [env.example](../.env.example).
+  - Validation rules: [envValidate](../src/v1/config/envValidate.ts).
   - Required variables (key details):
     - IP, PORT, NODE_ENV
     - BACKEND_URL: must be a valid URL
@@ -17,8 +17,8 @@
     - LOGO_URL, SUPPORT_EMAIL
     - MYSQL_HOST, MYSQL_PORT: 1–65535, MYSQL_USER, MYSQL_DB_NAME
   - Recommended:
-    - AWS_PRESIGNED_URL_EXPIRES_IN: used by presigned upload endpoint (see [upload.route.ts](file:///Users/ritesh/Workspace/ab-booking/node/src/v1/routes/upload.route.ts#L20-L29))
-    - FIREBASE_CREDENTIAL_PATH: service account JSON path for FCM (see [helpers/fcm.ts](file:///Users/ritesh/Workspace/ab-booking/node/src/v1/helpers/fcm.ts#L40-L65)); falls back to firebase-adminsdk.json in project root or parent
+    - AWS_PRESIGNED_URL_EXPIRES_IN: used by presigned upload endpoint (see [upload.route.ts](../src/v1/routes/upload.route.ts#L20-L29))
+    - FIREBASE_CREDENTIAL_PATH: service account JSON path for FCM (see [helpers/fcm.ts](../src/v1/helpers/fcm.ts#L40-L65)); falls back to firebase-adminsdk.json in project root or parent
 
 - Commands
   - Type-check: npm run type-check
@@ -36,6 +36,8 @@
     - Create: npm run migration:create
 
 - Helpful Paths
-  - Config: [config/db](file:///Users/ritesh/Workspace/ab-booking/node/src/v1/config/db), [config/envValidate](file:///Users/ritesh/Workspace/ab-booking/node/src/v1/config/envValidate)
-  - Libs: [loggerInstance.ts](file:///Users/ritesh/Workspace/ab-booking/node/src/v1/libs/loggerInstance.ts), [jsonValidator.ts](file:///Users/ritesh/Workspace/ab-booking/node/src/v1/libs/jsonValidator.ts)
-  - Helpers: [file.ts](file:///Users/ritesh/Workspace/ab-booking/node/src/v1/helpers/file.ts), [email/index.ts](file:///Users/ritesh/Workspace/ab-booking/node/src/v1/helpers/email/index.ts), [fcm.ts](file:///Users/ritesh/Workspace/ab-booking/node/src/v1/helpers/fcm.ts)
+  - Config: [config/db](../src/v1/config/db), [config/envValidate](../src/v1/config/envValidate.ts)
+  - Libs: [loggerInstance.ts](../src/v1/libs/loggerInstance.ts), [jsonValidator.ts](../src/v1/libs/jsonValidator.ts)
+  - Helpers: [file.ts](../src/v1/helpers/file.ts), [email/index.ts](../src/v1/helpers/email/index.ts), [fcm.ts](../src/v1/helpers/fcm.ts)
+
+- Schema changes: run migrations before deployment. `DB_SYNC=true` is an explicit local-development-only opt-in; never enable it against production data.
