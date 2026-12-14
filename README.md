@@ -64,3 +64,17 @@ This is the Node.js backend for the Layali platform, built with Express.js and T
   ```bash
   npm run dev
   ```
+
+## Production build and configuration
+
+The generated `dist/index.js` bundle is not tracked. Build from the reviewed source before starting or packaging a release:
+
+```sh
+npm ci
+npm run type-check
+npm test -- --runInBand
+npm run build
+npm start
+```
+
+Configure the deployment environment before startup; use `.env.example` as the template and rotate any previously exposed credentials. CI uses an isolated test signing key and SQLite fixtures, with external email/geocoding mocked. It does not validate production provider accounts or deployment configuration.
