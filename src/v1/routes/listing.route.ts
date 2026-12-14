@@ -16,7 +16,7 @@ router.get("/listing/:id", ListingCtrl.getListingDetails);
 router.get("/listing/:id/availability", ListingCtrl.getAvailability);
 router.post("/listing/:id/sync-calendar", verify, ListingCtrl.syncCalendar);
 router.post("/listing", verify, isReqValid(valid.CreateListingVal), ListingCtrl.createListing);
-router.put("/listing/:id/amenities", isReqValid(UpdateAmenitiesVal), ListingCtrl.updateAmenities);
+router.put("/listing/:id/amenities", verify, isReqValid(UpdateAmenitiesVal), ListingCtrl.updateAmenities);
 
 /**
  * Export configured listing router.
