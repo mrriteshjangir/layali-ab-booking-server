@@ -13,7 +13,7 @@ const router = Router();
 // User Auth Routes
 router.post("/user/login", isReqValid(valid.AuthVal), UserCtrl.loginUser);
 router.post("/user/email/verify-otp", isReqValid(valid.VerifyOtpVal), UserCtrl.verifyOtpAPI);
-router.post("/user/email/send-otp", isReqValid(valid.SendEmailOtpVal), UserCtrl.sendEmailOtpAPI);
+router.post("/user/email/send-otp", verify, isReqValid(valid.SendEmailOtpVal), UserCtrl.sendEmailOtpAPI);
 router.post("/user/signup", isReqValid(valid.SignupVal), UserCtrl.signup, UserCtrl.sendEmailOtpAPI);
 router.post("/user/account/forgot", isReqValid(valid.ForgotAccountVal), UserCtrl.forgotAccountAPI);
 router.post("/user/email/resend-otp", isReqValid(valid.ResendEmailOtpVal), UserCtrl.resendEmailOTP);

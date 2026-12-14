@@ -204,6 +204,10 @@ describe("User API Integration Tests", () => {
     });
 
     describe("Email Operations", () => {
+      it("rejects OTP requests without authentication", async () => {
+        const res = await request(app).post("/api/v1/user/email/send-otp").send({ type: "EMAIL_VERIFICATION_CURRENT" });
+        expect(res.status).toBe(401);
+      });
       it("should send otp to current email", async () => {
         const res = await request(app)
           .post("/api/v1/user/email/send-otp")
