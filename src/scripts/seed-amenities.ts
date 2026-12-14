@@ -1,7 +1,7 @@
 import "dotenv/config";
 import "reflect-metadata";
 import { db } from "@src/v1/config/db";
-import { Amenity } from "@src/v1/entities/amenity";
+import { Amenity } from "@src/v1/entities/Amenity";
 
 /**
  * Seeds the database with a predefined set of amenities.

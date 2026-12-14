@@ -2,15 +2,15 @@ process.env.JWT_SECRET = "test-secret";
 
 import request from "supertest";
 import { DataSource } from "typeorm";
-import { OTP } from "@src/v1/entities/otp";
-import { User } from "@src/v1/entities/user";
-import { UserFcmToken } from "@src/v1/entities/userFcmToken";
-import { Listing } from "@src/v1/entities/listing";
-import { Location } from "@src/v1/entities/location";
-import { Image } from "@src/v1/entities/image";
-import { Availability } from "@src/v1/entities/availability";
-import { CalendarSync } from "@src/v1/entities/calendarSync";
-import { Amenity } from "@src/v1/entities/amenity";
+import { OTP } from "@src/v1/entities/OTP";
+import { User } from "@src/v1/entities/User";
+import { UserFcmToken } from "@src/v1/entities/UserFcmToken";
+import { Listing } from "@src/v1/entities/Listing";
+import { Location } from "@src/v1/entities/Location";
+import { Image } from "@src/v1/entities/Image";
+import { Availability } from "@src/v1/entities/Availability";
+import { CalendarSync } from "@src/v1/entities/CalendarSync";
+import { Amenity } from "@src/v1/entities/Amenity";
 import { ListingType, PropertyType } from "@src/v1/types";
 import jwt from "jsonwebtoken";
 

@@ -1,4 +1,4 @@
-import { Listing } from "@src/v1/entities/listing";
+import { Listing } from "@src/v1/entities/Listing";
 import { Entity, PrimaryGeneratedColumn, Column, ManyToMany } from "typeorm";
 
 /**

@@ -1,5 +1,5 @@
 import { PlatformName } from "@src/v1/enum";
-import { Listing } from "@src/v1/entities/listing";
+import { Listing } from "@src/v1/entities/Listing";
 import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn, CreateDateColumn } from "typeorm";
 
 /**

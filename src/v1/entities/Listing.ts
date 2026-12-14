@@ -1,10 +1,10 @@
-import { User } from "@src/v1/entities/user";
-import { Image } from "@src/v1/entities/image";
-import { Amenity } from "@src/v1/entities/amenity";
-import { Location } from "@src/v1/entities/location";
+import { User } from "@src/v1/entities/User";
+import { Image } from "@src/v1/entities/Image";
+import { Amenity } from "@src/v1/entities/Amenity";
+import { Location } from "@src/v1/entities/Location";
 import { ListingType, PropertyType } from "@src/v1/types";
-import { Availability } from "@src/v1/entities/availability";
-import { CalendarSync } from "@src/v1/entities/calendarSync";
+import { Availability } from "@src/v1/entities/Availability";
+import { CalendarSync } from "@src/v1/entities/CalendarSync";
 import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, ManyToOne, OneToMany, JoinColumn, ManyToMany, JoinTable } from "typeorm";
 
 /**

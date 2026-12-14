@@ -1,6 +1,6 @@
-import { OTP } from "@src/v1/entities/otp";
-import { Listing } from "@src/v1/entities/listing";
-import { UserFcmToken } from "@src/v1/entities/userFcmToken";
+import { OTP } from "@src/v1/entities/OTP";
+import { Listing } from "@src/v1/entities/Listing";
+import { UserFcmToken } from "@src/v1/entities/UserFcmToken";
 import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, OneToMany } from "typeorm";
 
 /**
