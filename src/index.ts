@@ -94,6 +94,7 @@ app.get("/api/v1/docs", (req, res) => {
 app.get("/api/v1/health", (req, res) => {
 	res.status(200).json({
 		success: true,
+		message: "Server is running",
 		data: {
 			host: HOST,
 			port: PORT,

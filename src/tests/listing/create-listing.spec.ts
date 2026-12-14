@@ -1,4 +1,3 @@
-process.env.JWT_SECRET = "test-secret";
 
 import request from "supertest";
 import { DataSource } from "typeorm";
